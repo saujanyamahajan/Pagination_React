@@ -10,6 +10,8 @@ const ProductCard = ({ image, title }) => {
   );
 };
 
+const PAGE_SIZE=10;
+
 function App() {
   const [products, setProducts] = useState([]);
 
@@ -23,11 +25,17 @@ function App() {
     fetchData();
   }, []);
 
+const totalProducts=products.length;
+const noOfPages= Math.ceil(totalProducts/PAGE_SIZE);
+
   return !products.length ? (
     <h1>No Products Found</h1>
   ) : (
     <div className="App">
-      <h1>Pagination</h1>
+      <h1 className="flex justify-center gap-4 flex-wrap mt-10">Pagination</h1>
+      <div>
+        {[...Array(10).keys()]}
+      </div>
       <div className="flex justify-center gap-4 flex-wrap mt-10">
         {products.map((p) => (
           <ProductCard key={p.id} image={p.thumbnail} title={p.title} />
